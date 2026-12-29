@@ -6,7 +6,8 @@ import { Header, Hero, About, Footer } from './Page.jsx';
 import Contact from './Contact.jsx';
 import { Catalog, Artists, initialFilters } from './Catalog.jsx';
 import { ArtworkDetails } from './Artwork.jsx';
-import { Dialog, ItemList, Subtotal, Checkout } from './Dialog.jsx';
+import { Dialog, ItemList, Checkout } from './Dialog.jsx';
+import { Enquiry } from './Enquiry.jsx';
 
 export default function App() {
   const [lang, setLang] = useStoredState('amrit-lang', (value) => (value === 1 ? 1 : 0));
@@ -71,6 +72,7 @@ function Gallery({ onToggle }) {
 
   function dialogContent() {
     const { view, item } = modal;
+    if (view === 'commission') return <Enquiry />;
     if (view === 'details') {
       return (
         <ArtworkDetails item={item} inBag={cart.includes(item.id)} onAdd={() => add(item.id)} />
@@ -92,7 +94,7 @@ function Gallery({ onToggle }) {
     const saved = view === 'saved';
     const ids = saved ? favs : cart;
     const items = art.filter((work) => ids.includes(work.id));
-    if (view === 'checkoutTitle') return <Checkout items={items} onComplete={complete} />;
+    if (view === 'checkoutTitle') return <Checkout onComplete={complete} />;
     return (
       <>
         <ItemList
@@ -102,12 +104,9 @@ function Gallery({ onToggle }) {
           onRemove={saved ? toggleSaved : (id) => setCart(cart.filter((value) => value !== id))}
         />
         {!saved && items.length > 0 ? (
-          <>
-            <Subtotal items={items} />
-            <button className="primary" onClick={() => setModal({ view: 'checkoutTitle' })}>
-              {t('checkout')}
-            </button>
-          </>
+          <button className="primary" onClick={() => setModal({ view: 'checkoutTitle' })}>
+            {t('checkout')}
+          </button>
         ) : (
           resume
         )}
@@ -136,6 +135,7 @@ function Gallery({ onToggle }) {
           onAdd={add}
           onSave={toggleSaved}
           onDetails={showDetails}
+          onCommission={() => setModal({ view: 'commission' })}
         />
         <Artists onSelect={explore} />
         <About />

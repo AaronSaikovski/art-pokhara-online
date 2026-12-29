@@ -1,5 +1,6 @@
 import { useLanguage } from './language.js';
 import { imageUrl } from './art.js';
+import { Enquiry } from './Enquiry.jsx';
 
 export function Heart() {
   return (
@@ -19,7 +20,7 @@ export function AddButton({ inBag, onAdd, className }) {
 }
 
 export function ArtworkCard({ item, saved, inBag, onSave, onAdd, onDetails }) {
-  const { t, local, money } = useLanguage();
+  const { t, local } = useLanguage();
   const title = local(item.name);
   return (
     <article className="art-card">
@@ -37,14 +38,12 @@ export function ArtworkCard({ item, saved, inBag, onSave, onAdd, onDetails }) {
         </button>
       </div>
       <div className="card-body">
-        <div className="card-title">
-          <button onClick={onDetails}>{title}</button>
-          <span className="money">{money(item.price)}</span>
-        </div>
+        <button className="card-title" onClick={onDetails}>{title}</button>
         <p className="artist-name">{local(item.artist)}</p>
         <p className="spec">
           {local(item.medium)} · {item.size}
         </p>
+        <p className="price-band">{t(item.priceBand)}</p>
         <AddButton className="add" inBag={inBag} onAdd={onAdd} />
       </div>
     </article>
@@ -52,14 +51,11 @@ export function ArtworkCard({ item, saved, inBag, onSave, onAdd, onDetails }) {
 }
 
 export function ArtworkDetails({ item, inBag, onAdd }) {
-  const { t, local, money } = useLanguage();
+  const { t, local } = useLanguage();
   return (
     <div className="detail">
-      <img src={imageUrl(item)} alt={local(item.name)} />
       <div>
-        <h2>{local(item.name)}</h2>
-        <p>{local(item.artist)}</p>
-        <p>{local(item.desc)}</p>
+        <img src={imageUrl(item)} alt={local(item.name)} />
         <p>
           {t('medium')}: {local(item.medium)}
           <br />
@@ -67,9 +63,14 @@ export function ArtworkDetails({ item, inBag, onAdd }) {
           <br />
           {t('category')}: {t(item.cat)}
         </p>
-        <p className="money">{money(item.price)}</p>
-        <div className="notice">{t('sampleDetail')}</div>
-        <AddButton className="primary" inBag={inBag} onAdd={onAdd} />
+      </div>
+      <div>
+        <h2>{local(item.name)}</h2>
+        <p>{local(item.artist)}</p>
+        <p>{local(item.desc)}</p>
+        <p className="price-band">{t(item.priceBand)}</p>
+        <Enquiry item={item} />
+        <AddButton className="add" inBag={inBag} onAdd={onAdd} />
       </div>
     </div>
   );

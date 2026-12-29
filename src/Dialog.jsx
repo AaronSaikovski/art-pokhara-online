@@ -35,7 +35,7 @@ export function Dialog({ title, onClose, children }) {
 }
 
 export function ItemList({ items, emptyMessage, onDetails, onRemove }) {
-  const { t, local, money } = useLanguage();
+  const { t, local } = useLanguage();
   if (!items.length) return <div className="empty">{t(emptyMessage)}</div>;
   return items.map((item) => (
     <div className="cart-row" key={item.id}>
@@ -45,7 +45,7 @@ export function ItemList({ items, emptyMessage, onDetails, onRemove }) {
           <button onClick={() => onDetails(item)}>{local(item.name)}</button>
         </strong>
         <small>{local(item.artist)}</small>
-        <p className="money">{money(item.price)}</p>
+        <p className="price-band">{t(item.priceBand)}</p>
       </div>
       <button className="link" onClick={() => onRemove(item.id)}>
         {t('remove')}
@@ -54,18 +54,7 @@ export function ItemList({ items, emptyMessage, onDetails, onRemove }) {
   ));
 }
 
-export function Subtotal({ items }) {
-  const { t, money } = useLanguage();
-  const total = items.reduce((sum, item) => sum + item.price, 0);
-  return (
-    <div className="summary">
-      <span>{t('subtotal')}</span>
-      <span>{money(total)}</span>
-    </div>
-  );
-}
-
-export function Checkout({ items, onComplete }) {
+export function Checkout({ onComplete }) {
   const { t } = useLanguage();
   function submit(event) {
     event.preventDefault();
@@ -82,7 +71,6 @@ export function Checkout({ items, onComplete }) {
         <input id="email" type="email" required placeholder="example@example.com" />
         <label htmlFor="address">{t('address')}</label>
         <textarea id="address" required rows="3" placeholder="Sample delivery address" />
-        <Subtotal items={items} />
         <button className="primary" type="submit">
           {t('place')}
         </button>

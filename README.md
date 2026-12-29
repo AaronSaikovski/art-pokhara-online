@@ -39,7 +39,8 @@ Open http://localhost:8080.
 - English and Nepali interface, with a saved language preference.
 - The header theme menu defaults to **System**, which follows device changes live. Choose **Light** or **Dark** for a fixed theme. Your selection is saved across visits.
 - Contact form preview only. The Send message button is disabled.
-- Artwork and artist browsing, search, categories, price filters and sorting.
+- Artwork and artist browsing, search, categories, price ranges and sorting.
+- Email enquiries about a painting or a custom portrait or landscape from a photo. Links open the visitor’s email app. Use sample details only.
 - Artwork detail dialogs, favourites and a shopping bag.
 - A demonstration checkout. Bag and favourite selections are saved in browser local storage when available.
 
@@ -48,8 +49,9 @@ Open http://localhost:8080.
 - **src/Page.jsx**: branding, navigation, hero and footer. **src/App.jsx** sets the browser title and description from the selected language.
 - **src/style.css**: colours, layouts, typography and responsive rules.
 - **src/translations.js**: interface text in `[English, Nepali]` pairs.
-- **src/art.js**: artwork names, artists, prices (NPR), media, dimensions, descriptions and categories. Artwork 1 supplies the hero image and title.
-- **public/assets/**: six AI-generated sample paintings. Replace them with your own paintings before launch. Each numeric artwork ID maps to `public/assets/art-ID.jpg`.
+- **src/Enquiry.jsx**: replace the test email and WhatsApp number before launch and update the demo notice in **src/translations.js**.
+- **src/art.js**: artwork names, artists, media, dimensions, descriptions, categories and NPR price ranges (`low` through 15,000, `mid` 15,001–25,000, `high` above 25,000). Keep exact prices offline.
+- **public/assets/**: six AI-generated sample paintings. Publish only watermarked previews up to 288 px per side as `art-ID.jpg`. The larger `banner.jpg` uses artwork 1’s title and description. Use an image approved for public display. Keep originals out of the repository: visitors can still save or screenshot anything displayed.
 
 Each painting is treated as a unique item (one per cart). All prices, artists and artworks are illustrative samples, not real listings.
 
