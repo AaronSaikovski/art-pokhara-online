@@ -1,4 +1,5 @@
 import { useLanguage } from './language.js';
+import { GalleryContact } from './Enquiry.jsx';
 
 export default function Contact() {
   const { t } = useLanguage();
@@ -8,6 +9,7 @@ export default function Contact() {
         <p className="kicker">{t('contact')}</p>
         <h2 id="contact-title">{t('contactTitle')}</h2>
         <p className="contact-copy">{t('contactIntro')}</p>
+        <GalleryContact subject={t('contactTitle')} />
       </div>
       <div className="form">
         <div className="contact-fields">

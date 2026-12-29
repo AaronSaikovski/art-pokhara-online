@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { art, imageUrl } from './art.js';
+import { art } from './art.js';
 import { Heart } from './Artwork.jsx';
 import { useLanguage } from './language.js';
 import { useStoredState } from './storage.js';
@@ -151,7 +151,7 @@ export function Hero({ onExplore }) {
         <div className="hero-foot">{t('heroFoot')}</div>
       </div>
       <div className="hero-art">
-        <img src={imageUrl(featured)} alt={local(featured.desc)} />
+        <img src="assets/banner.jpg" alt={local(featured.desc)} />
         <div className="hero-art-label">
           <span>{t('featured')}</span>
           <strong>{local(featured.name)}</strong>

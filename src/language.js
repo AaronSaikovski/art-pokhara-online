@@ -9,6 +9,5 @@ export function useLanguage() {
     lang,
     t: (key) => dict[key][lang],
     local: (pair) => pair[lang],
-    money: (price) => 'रु ' + price.toLocaleString(lang ? 'ne-NP' : 'en-NP'),
   };
 }

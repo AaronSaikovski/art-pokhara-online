@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { art, categories, imageUrl } from './art.js';
+import { art, categories, imageUrl, priceBands } from './art.js';
 import { dict } from './translations.js';
 import { useLanguage } from './language.js';
 import { ArtworkCard } from './Artwork.jsx';
@@ -21,17 +21,18 @@ function filterArt({ query, artist, category, price }, sort) {
     if (category !== 'all' && item.cat !== category) return false;
     if (artist && item.artist[0] !== artist[0]) return false;
     if (term && !searchText.get(item.id).includes(term)) return false;
-    if (price === 'low') return item.price < 15000;
-    if (price === 'mid') return item.price >= 15000 && item.price <= 25000;
-    if (price === 'high') return item.price > 25000;
-    return true;
+    return price === 'anyPrice' || item.priceBand === price;
   });
-  if (sort === 'asc') items.sort((a, b) => a.price - b.price);
-  if (sort === 'desc') items.sort((a, b) => b.price - a.price);
+  if (sort !== 'featuredSort') {
+    const direction = sort === 'asc' ? 1 : -1;
+    items.sort((a, b) =>
+      direction * (priceBands.indexOf(a.priceBand) - priceBands.indexOf(b.priceBand))
+    );
+  }
   return items;
 }
 
-export function Catalog({ filters, setFilters, cart, favs, onAdd, onSave, onDetails }) {
+export function Catalog({ filters, setFilters, cart, favs, onAdd, onSave, onDetails, onCommission }) {
   const { t, local } = useLanguage();
   const [sort, setSort] = useState('featuredSort');
   const { query, artist, category, price } = filters;
@@ -67,7 +68,7 @@ export function Catalog({ filters, setFilters, cart, favs, onAdd, onSave, onDeta
           value={price}
           onChange={(event) => setFilters({ ...filters, price: event.target.value })}
         >
-          {['anyPrice', 'low', 'mid', 'high'].map((key) => (
+          {['anyPrice', ...priceBands].map((key) => (
             <option key={key} value={key}>
               {t(key)}
             </option>
@@ -97,6 +98,9 @@ export function Catalog({ filters, setFilters, cart, favs, onAdd, onSave, onDeta
             {t(key)}
           </button>
         ))}
+        <button className="chip commission" aria-haspopup="dialog" onClick={onCommission}>
+          {t('commission')}
+        </button>
       </div>
       <div className="results">
         <span id="resultCount" aria-live="polite">

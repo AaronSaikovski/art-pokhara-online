@@ -13,7 +13,7 @@ Art Pokhara Online is a browser-only English/Nepali art marketplace prototype. C
 ## Key Directories
 
 - `src/` contains React components, hooks, catalog data, translations and global CSS.
-- `public/assets/art-<id>.jpg` maps each painting to its numeric ID. Keep IDs unique and stable because saved selections reference them.
+- `public/assets/art-<id>.jpg` holds watermarked previews up to 288 px per side. Keep IDs unique and stable because saved selections reference them. Reserve `banner.jpg` for the larger hero and keep originals offline.
 - `dist/` is generated static output. Edit source and rebuild.
 
 ## Development Commands
@@ -25,7 +25,7 @@ Art Pokhara Online is a browser-only English/Nepali art marketplace prototype. C
 ## Code Conventions & Common Patterns
 
 - Use two-space indentation, PascalCase function components, camelCase handlers and kebab-case CSS classes. Prefer native controls for keyboard support.
-- Use `useLanguage()` from `src/language.js`: `t(key)` for UI strings, `local(pair)` for `[English, Nepali]` values and `money(price)` for numeric NPR prices. Search both languages regardless of the active locale.
+- Use `useLanguage()` from `src/language.js`: `t(key)` for UI strings and price bands, `local(pair)` for `[English, Nepali]` values. Keep exact prices out of the catalog. Search both languages regardless of the active locale.
 - Derive values synchronously during render. Use effects for browser APIs and clean up timers, observers and dialogs on unmount.
 
 ## Important Files
@@ -44,5 +44,5 @@ No automated test runner, lint script or coverage threshold is configured. Run `
 
 - Try both languages on either side of 1000px, 900px and 630px. Reload to verify language, bag and favourites persist.
 - Search in both languages, combine filters, reach zero results and clear filters. Verify sort stays selected.
-- Open details with Enter or Space and dismiss with Escape. Check one item per artwork, subtotal and removal.
+- Open details with Enter or Space and dismiss with Escape. Check enquiry links, price bands, one item per artwork and removal. Never send test emails or photos.
 - Verify required fields and invalid email block checkout. Submit sample data and confirm the bag clears while favourites remain.
